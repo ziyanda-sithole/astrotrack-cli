@@ -5,6 +5,7 @@ from rich.table import Table
 # Import the modules we just built
 from src.client import AstroClient
 from src.processor import AstroProcessor
+from src.storage import DataStorage
 
 def main():
     console = Console()
@@ -49,6 +50,17 @@ def main():
         )
 
     console.print(table)
+
+    # 4. Export Data
+    console.print("\n") # Add a blank line for readability
+    export_choice = console.input("[bold yellow]Would you like to export this report to a CSV file? (y/n): [/bold yellow]")
+    
+    if export_choice.lower() == 'y':
+        filepath = DataStorage.export_to_csv(clean_data)
+        if filepath:
+            console.print(f"[bold green]✔ Data successfully exported to {filepath}[/bold green]\n")
+        else:
+            console.print("[bold red]Failed to export data.[/bold red]\n")
 
 if __name__ == "__main__":
     main()
